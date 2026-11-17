@@ -1,6 +1,6 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
 import {Container,Col,Row, Button, FormGroup ,Form} from 'reactstrap';
-
+import logo from '../assets/utas-logo.png';
 const Login=()=>{
     return(
         <>
@@ -9,6 +9,7 @@ const Login=()=>{
                 <Row className="justify-content-center align-items-center" >
                     <Col xs="12" sm="10" md="6" lg="4">
                     <div className='login-box'>
+                        <img src={logo} alt="UTAS" className='login-logo'/>
                         <h2 className='text-center'> Login page </h2>
                         <Form>
                             <FormGroup>
