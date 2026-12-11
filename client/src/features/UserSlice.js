@@ -25,7 +25,15 @@ export const register=createAsyncThunk("user/register",async(udata,{rejectWithVa
         return rejectWithValue(error.response?.data?.message||"Error in Registration");
     }
 });
-
+export const resetPassword=createAsyncThunk("user/resetPassword",async(udata,{rejectWithValue})=>{
+    try{
+        const response=await axios.put("http://localhost:3003/resetPassword",udata);
+            return response.data;
+    }
+    catch(error){
+        return rejectWithValue(error.response?.data?.message||"Unable to reset the password");
+    }
+});
 
 const initialState={
     user:{},
@@ -70,6 +78,19 @@ export const UserSlice=createSlice({
             state.isSucess=true;
         })
         .addCase(register.rejected,(state,action)=>{
+            state.isLoading=false;
+            state.isError=true;
+            state.message=action.payload;
+        })
+        .addCase(resetPassword.pending,(state)=>{
+            state.isLoading=true;
+        })
+        .addCase(resetPassword.fulfilled,(state,action)=>{
+            state.isLoading=false;
+            state.message=action.payload.message;
+            state.isSucess=true;
+        })
+        .addCase(resetPassword.rejected,(state,action)=>{
             state.isLoading=false;
             state.isError=true;
             state.message=action.payload;
